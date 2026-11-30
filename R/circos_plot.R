@@ -87,9 +87,12 @@ draw_circos_plot <- function(
   circlize::circos.clear()
   graphics::par(mar=c(1,1,3,1), xaxs="i", yaxs="i")
   
+  # 根据节点数量自动调整间距
+  gap_size <- min(3, 90 / length(nodes))
+  
   circlize::circos.par(
     start.degree=90,
-    gap.after=rep(3, length(nodes)),
+    gap.after=rep(gap_size, length(nodes)),
     track.margin=c(0.01,0.01),
     canvas.xlim=c(-1.15,1.15),
     canvas.ylim=c(-1.15,1.15)
